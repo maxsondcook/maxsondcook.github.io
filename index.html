@@ -36,6 +36,10 @@
     border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; background: #fff;
   }
   .links a:hover { border-color: var(--accent); text-decoration: none; }
+  .try {
+    background: #f4eef8; border-left: 3px solid var(--accent); border-radius: 4px;
+    padding: 10px 14px; margin: 0 0 14px; font-size: 0.95rem;
+  }
   .stack { color: var(--muted); font-size: 0.9rem; margin-top: 12px; }
   footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
 </style>
@@ -55,17 +59,27 @@
   <article id="crossr">
     <h3>CROSSR</h3>
     <p class="tag">Independent project · Live web app · Jul 2026 to present</p>
-    <p>Predicts what a Thoroughbred will sell for at auction before it enters the ring, with an
-      80% price range that holds 80% of the time.</p>
+    <p>A racehorse analytics platform with two main tools.</p>
     <ul class="facts">
-      <li>Trained on two decades of licensed Keeneland, Fasig-Tipton and OBS sale results.</li>
-      <li>Tested on 32,758 sales from 2021 to 2025 that were never used to fit or tune the model:
-        R² of 0.607 on log price, and the 80% range held 80.2% of the time.</li>
+      <li><strong>Auction-price prediction.</strong> Predicts what a Thoroughbred will sell for at
+        auction before bidding starts, using a gradient-boosted model (LightGBM, scikit-learn)
+        trained on two decades of licensed Keeneland, Fasig-Tipton and OBS sales. Tested on 32,758
+        sales from 2021 to 2025 that the model never saw: R² of 0.607 on log price.</li>
+      <li><strong>Price ranges.</strong> Every estimate comes with an 80% price range that held the
+        actual sale price 80.2% of the time, so users can see how much to trust each prediction.</li>
+      <li><strong>Hypomating engine.</strong> Give it a mare and it suggests stallions from proven
+        graded-stakes crosses, excludes close inbreeding, then builds the hypothetical foal's
+        pedigree and prices it with the sale model.</li>
+      <li><strong>Data pipeline.</strong> Python and PostgreSQL bring licensed sales and
+        family-history (pedigree) records into one database behind the live site.</li>
     </ul>
+    <div class="try">
+      <strong>Try the hypomating engine</strong> with one of these graded-stakes-winning mares:
+      Virginia Key, Malathaat, Thorpedo Anna, Clairiere or Goodnight Olive.
+    </div>
     <div class="links">
       <a href="https://crossr.up.railway.app">Live site</a>
       <a href="https://github.com/maxsondcook/crossr-thoroughbred-analytics">Code</a>
-      <a href="https://github.com/maxsondcook/crossr-thoroughbred-analytics/blob/main/docs/TECHNICAL_REPORT.md">Technical report</a>
     </div>
     <p class="stack">Python · PostgreSQL · LightGBM · scikit-learn</p>
   </article>
@@ -91,20 +105,23 @@
 
   <article id="harborledger">
     <h3>HarborLedger</h3>
-    <p class="tag">Independent project · Open code and dataset with a DOI · Nov 2026</p>
+    <p class="tag">Independent project · Ship records and Navy repair costs · Nov 2026</p>
     <p>Five public ship databases describe the same ships, but none of them shares an ID number.
-      HarborLedger matches their records into one profile per ship, and uses the result to measure
-      how Navy repair work grows after it is awarded.</p>
+      HarborLedger matches their records into one profile per ship.</p>
     <ul class="facts">
-      <li>Joins Navy contracts, Coast Guard inspections, the federal vessel register, Wikipedia
-        ship articles and 514 million ship-position (AIS) reports.</li>
-      <li>Every match records the rule that made it, its evidence and a confidence score.</li>
-      <li>Code under MIT, data under CC BY 4.0.</li>
+      <li><strong>Record matching.</strong> Combines Navy contracts, Coast Guard inspections, the
+        federal vessel register, Wikipedia ship articles and 514 million+ ship-location (AIS)
+        reports using Python, pandas and SQLite. Every match records the rule that made it, its
+        evidence and a confidence score.</li>
+      <li><strong>Navy repair growth.</strong> Measures how much Navy ship repair work grows after
+        award across 413 repair periods, tracing each contract to its ship.</li>
+      <li><strong>Published dataset.</strong> The code and a two-year ship close-pass dataset, for
+        testing collision warnings, are published with a permanent citation
+        (DOI 10.5281/zenodo.24047861).</li>
     </ul>
     <div class="links">
-      <a href="https://maxsondcook.github.io/HarborLedger/">Project site</a>
+      <a href="https://maxsondcook.github.io/HarborLedger/">Live site</a>
       <a href="https://github.com/maxsondcook/HarborLedger">Code</a>
-      <a href="https://doi.org/10.5281/zenodo.24047861">DOI 10.5281/zenodo.24047861</a>
     </div>
     <p class="stack">Python · pandas · SQLite</p>
   </article>
