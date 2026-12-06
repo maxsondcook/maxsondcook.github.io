@@ -63,15 +63,18 @@
     <ul class="facts">
       <li><strong>Auction-price prediction.</strong> Predicts what a Thoroughbred will sell for at
         auction before bidding starts, using a gradient-boosted model (LightGBM, scikit-learn)
-        trained on two decades of licensed Keeneland, Fasig-Tipton and OBS sales. Tested on 32,758
+        trained on two decades of auction sales. Tested on 32,758
         sales from 2021 to 2025 that the model never saw: R² of 0.607 on log price.</li>
       <li><strong>Price ranges.</strong> Every estimate comes with an 80% price range that held the
         actual sale price 80.2% of the time, so users can see how much to trust each prediction.</li>
       <li><strong>Hypomating engine.</strong> Give it a mare and it suggests stallions from proven
         graded-stakes crosses, excludes close inbreeding, then builds the hypothetical foal's
         pedigree and prices it with the sale model.</li>
-      <li><strong>Data pipeline.</strong> Python and PostgreSQL bring licensed sales and
-        family-history (pedigree) records into one database behind the live site.</li>
+      <li><strong>Data pipeline.</strong> Draws on the Equibase Data Hub (a licensed racing
+        database), IFHA graded-stakes results, Keeneland, Fasig-Tipton and OBS sale results, The
+        Jockey Club's Report of Mares Bred, and hand-typed pedigrees. Python scripts convert the
+        Data Hub XML and sale files into CSVs and load them into PostgreSQL, where SQL transforms
+        join them into one 26-table database behind the live site.</li>
     </ul>
     <div class="try">
       <strong>Try the hypomating engine</strong> with one of these graded-stakes-winning mares:
