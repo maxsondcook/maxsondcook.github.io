@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maxson Cook · Projects</title>
+<meta name="description" content="Data science projects by Maxson Cook, NYU: HarborLedger, CROSSR and Tandem.">
+<style>
+  :root {
+    --ink: #1b1d21; --muted: #5d6470; --line: #e3e5e9; --bg: #fbfbfa;
+    --accent: #57068c; /* NYU violet */
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 64px 24px 80px; }
+  header h1 { font-size: 2.1rem; margin: 0 0 4px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); }
+  header nav { margin-top: 14px; display: flex; gap: 18px; flex-wrap: wrap; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  h2.section {
+    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--muted); margin: 56px 0 8px; font-weight: 600;
+  }
+  article { padding: 28px 0; border-top: 1px solid var(--line); }
+  article h3 { font-size: 1.35rem; margin: 0 0 2px; }
+  .tag { color: var(--muted); font-size: 0.95rem; margin: 0 0 12px; }
+  article p { margin: 0 0 10px; }
+  ul.facts { margin: 0 0 14px; padding-left: 20px; }
+  ul.facts li { margin: 2px 0; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.95rem; }
+  .links a {
+    border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px; background: #fff;
+  }
+  .links a:hover { border-color: var(--accent); text-decoration: none; }
+  .stack { color: var(--muted); font-size: 0.9rem; margin-top: 12px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Maxson Cook</h1>
+    <p>BA in Data Science (Math minor), New York University, expected 2028</p>
+    <nav>
+      <a href="https://github.com/maxsondcook">GitHub</a>
+    </nav>
+  </header>
+
+  <h2 class="section">Projects</h2>
+
+  <article id="crossr">
+    <h3>CROSSR</h3>
+    <p class="tag">Independent project · Live web app · Jul 2026 to present</p>
+    <p>Predicts what a Thoroughbred will sell for at auction before it enters the ring, with an
+      80% price range that holds 80% of the time.</p>
+    <ul class="facts">
+      <li>Trained on two decades of licensed Keeneland, Fasig-Tipton and OBS sale results.</li>
+      <li>Tested on 32,758 sales from 2021 to 2025 that were never used to fit or tune the model:
+        R² of 0.607 on log price, and the 80% range held 80.2% of the time.</li>
+    </ul>
+    <div class="links">
+      <a href="https://crossr.up.railway.app">Live site</a>
+      <a href="https://github.com/maxsondcook/crossr-thoroughbred-analytics">Code</a>
+      <a href="https://github.com/maxsondcook/crossr-thoroughbred-analytics/blob/main/docs/TECHNICAL_REPORT.md">Technical report</a>
+    </div>
+    <p class="stack">Python · PostgreSQL · LightGBM · scikit-learn</p>
+  </article>
+
+  <article id="tandem">
+    <h3>Tandem</h3>
+    <p class="tag">Team project with four classmates · NYU Projects in Programming and AI · Fall 2026</p>
+    <p>Citi Bike riders often reach their destination dock and find it full. Tandem plans the whole
+      trip: the rider enters a start and end address, and the app reads Citi Bike's live feed for
+      about 2,500 stations, picks the start and end docks that make the trip fastest, and moves
+      the rider to another dock mid-ride if theirs is predicted to fill.</p>
+    <ul class="facts">
+      <li>My part: the live app (real-time feed, dock selection, rerouting, a daily spending cap
+        on the paid mapping service) and the dock-availability prediction model.</li>
+    </ul>
+    <div class="links">
+      <a href="https://tandem-app-production-ebe9063c.up.railway.app">Live app</a>
+      <a href="https://github.com/maxsondcook/Tandem-App">App code</a>
+      <a href="https://github.com/maxsondcook/tandem-model">Model code</a>
+    </div>
+    <p class="stack">Python · Flask · PostgreSQL · React · LightGBM</p>
+  </article>
+
+  <article id="harborledger">
+    <h3>HarborLedger</h3>
+    <p class="tag">Independent project · Open code and dataset with a DOI · Nov 2026</p>
+    <p>Five public ship databases describe the same ships, but none of them shares an ID number.
+      HarborLedger matches their records into one profile per ship, and uses the result to measure
+      how Navy repair work grows after it is awarded.</p>
+    <ul class="facts">
+      <li>Joins Navy contracts, Coast Guard inspections, the federal vessel register, Wikipedia
+        ship articles and 514 million ship-position (AIS) reports.</li>
+      <li>Every match records the rule that made it, its evidence and a confidence score.</li>
+      <li>Code under MIT, data under CC BY 4.0.</li>
+    </ul>
+    <div class="links">
+      <a href="https://maxsondcook.github.io/HarborLedger/">Project site</a>
+      <a href="https://github.com/maxsondcook/HarborLedger">Code</a>
+      <a href="https://doi.org/10.5281/zenodo.24047861">DOI 10.5281/zenodo.24047861</a>
+    </div>
+    <p class="stack">Python · pandas · SQLite</p>
+  </article>
+
+  <footer>Updated December 2026</footer>
+</main>
+</body>
+</html>
