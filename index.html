@@ -40,6 +40,12 @@
     background: #f4eef8; border-left: 3px solid var(--accent); border-radius: 4px;
     padding: 10px 14px; margin: 0 0 14px; font-size: 0.95rem;
   }
+  figure.demo { margin: 4px 0 18px; }
+  figure.demo video {
+    display: block; width: 100%; aspect-ratio: 16 / 9; background: #0a0b0d;
+    border-radius: 8px; border: 1px solid var(--line);
+  }
+  figure.demo figcaption { color: var(--muted); font-size: 0.88rem; margin-top: 6px; }
   .stack { color: var(--muted); font-size: 0.9rem; margin-top: 12px; }
   footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
 </style>
@@ -60,6 +66,14 @@
     <h3>CROSSR</h3>
     <p class="tag">Independent project · Live web app · Jul 2026 to present</p>
     <p>A racehorse analytics platform with two main tools.</p>
+    <figure class="demo">
+      <video controls playsinline preload="none" poster="media/crossr-demo-poster.jpg"
+             aria-label="CROSSR demo video">
+        <source src="media/crossr-demo.mp4" type="video/mp4">
+        <a href="media/crossr-demo.mp4">Watch the CROSSR demo (MP4)</a>
+      </video>
+      <figcaption>78-second walkthrough: hypomating, sale catalogs and the price model.</figcaption>
+    </figure>
     <ul class="facts">
       <li><strong>Auction-price prediction.</strong> Predicts what a Thoroughbred will sell for at
         auction before bidding starts, using a gradient-boosted model (LightGBM, scikit-learn)
